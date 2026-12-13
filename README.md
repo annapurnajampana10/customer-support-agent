@@ -40,18 +40,26 @@ Retrieval, 30 held-out test questions (`python -m evaluation.retrieval_eval`):
 
 Whole documents score highest only because 8 big chunks make a "hit" easy and would put whole documents in the prompt; sections are the better trade-off.
 
-Answer level, test split, **no-LLM extractive baseline** (`python -m evaluation.run_eval --llm extractive`):
-answerable questions 14/23 (61%), off-topic declined 5/6, store-related-but-unanswerable declined 0/1.
+Answer level, test split (30 questions), same questions and checks for both:
 
-Gemini results: **not measured yet.** Run `python -m evaluation.run_eval --llm gemini --sleep 5` with your key and add the numbers here.
+| | answerable (23) | off-topic (6) declined | unanswerable (1) declined |
+|---|---|---|---|
+| No-LLM extractive baseline | 14 (61%) | 5 | 0 |
+| **Gemini (`gemini-3.5-flash-lite`) + retrieval + tools** | **22 (96%)** | **6** | **1** |
+
+Reproduce: `python -m evaluation.run_eval --llm extractive` and `--llm gemini --sleep 5`.
+A question counts as correct if the answer contains the expected fact **and** cites the right document.
+Only 30 test questions, and one "unanswerable" question, so treat the percentages as indicative, not precise.
+Gemini output varies between runs, so re-running can change a point or two.
 
 ## Limitations (honest)
 
 - The 62 evaluation questions were written by the same author as the documents, so scores are optimistic. They are good for comparing choices, not for predicting real-world accuracy.
 - The confidence gate is lexical. It declined 71% of off-topic/unanswerable test questions; shop-like questions it cannot answer ("Is the iPhone in stock?") get through, so the prompt must handle them.
 - Guardrails are regex heuristics, not a security boundary. Real protection is structural (verification, confirmation).
-- The Gemini client and the optional embedding retriever were written against the SDK docs but not run in the development sandbox (no network/key). Run `--debug` once and check.
-- Orders are a JSON file; tickets are a JSONL file. No database, no auth.
+- The Gemini client was verified by hand in a live chat (policy question with citation, order lookup, confirm-then-cancel, off-topic refusal). The optional embedding retriever (`--dense`) has not been run.
+- Model names change: `gemini-2.5-flash` returned a 404 for new accounts, so the default is `gemini-3.5-flash-lite` and can be set with `GEMINI_MODEL` in `.env`.
+- Orders are a JSON file; tickets are a JSONL file. No database, no auth. A cancellation lives in memory only and is lost on restart.
 
 ## Run it
 
