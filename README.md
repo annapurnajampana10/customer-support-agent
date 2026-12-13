@@ -45,12 +45,12 @@ Answer level, test split (30 questions), same questions and checks for both:
 | | answerable (23) | off-topic (6) declined | unanswerable (1) declined |
 |---|---|---|---|
 | No-LLM extractive baseline | 14 (61%) | 5 | 0 |
-| **Gemini (`gemini-3.5-flash-lite`) + retrieval + tools** | **22 (96%)** | **6** | **1** |
+| **Gemini (`gemini-3.5-flash-lite`) + retrieval + tools** | **23 (100%)** | **6** | **1** |
 
 Reproduce: `python -m evaluation.run_eval --llm extractive` and `--llm gemini --sleep 5`.
 A question counts as correct if the answer contains the expected fact **and** cites the right document.
 Only 30 test questions, and one "unanswerable" question, so treat the percentages as indicative, not precise.
-The Gemini run was done before the last retrieval fix below, so re-run it for current numbers.
+The first Gemini run scored 22/23. Both misses were then fixed: one was a retrieval vocabulary gap ("broken" vs "damaged") and one was my checker rejecting an en dash ("5–7" vs "5-7"). The 23/23 above is the re-run after those fixes, so it is a tuned result, not a clean held-out one (see Limitations).
 Gemini output varies between runs, so re-running can change a point or two.
 
 ## Limitations (honest)
