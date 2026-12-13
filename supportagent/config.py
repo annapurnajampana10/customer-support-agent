@@ -14,4 +14,4 @@ TOP_K = int(os.getenv("TOP_K", "4"))
 CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.15"))
 MAX_AGENT_STEPS = int(os.getenv("MAX_AGENT_STEPS", "4"))
 MAX_QUESTION_CHARS = 1500
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
