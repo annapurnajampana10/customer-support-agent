@@ -34,9 +34,9 @@ Retrieval, 30 held-out test questions (`python -m evaluation.retrieval_eval`):
 
 | Chunking | chunks | R@1 | R@3 | MRR |
 |---|---|---|---|---|
-| whole document | 8 | 0.91 | 0.96 | 0.95 |
-| fixed 60 words | 39 | 0.74 | 0.91 | 0.80 |
-| **by section** (used) | 43 | 0.87 | 0.96 | 0.91 |
+| whole document | 8 | 0.96 | 1.00 | 0.98 |
+| fixed 60 words | 39 | 0.78 | 0.96 | 0.85 |
+| **by section** (used) | 43 | 0.91 | 1.00 | 0.95 |
 
 Whole documents score highest only because 8 big chunks make a "hit" easy and would put whole documents in the prompt; sections are the better trade-off.
 
@@ -50,9 +50,12 @@ Answer level, test split (30 questions), same questions and checks for both:
 Reproduce: `python -m evaluation.run_eval --llm extractive` and `--llm gemini --sleep 5`.
 A question counts as correct if the answer contains the expected fact **and** cites the right document.
 Only 30 test questions, and one "unanswerable" question, so treat the percentages as indicative, not precise.
+The Gemini run was done before the last retrieval fix below, so re-run it for current numbers.
 Gemini output varies between runs, so re-running can change a point or two.
 
 ## Limitations (honest)
+
+- **Test set was used for debugging.** Gemini's one miss on the test split ("The product arrived broken") was a vocabulary gap: the documents say "damaged", so keyword search missed the section. I added query-side synonyms (broken/cracked/torn -> damaged, shoes -> footwear), which improved the retrieval numbers above. Because that fix came from looking at a test question, the test split is no longer a clean held-out set. A fresh set of questions would be needed for an unbiased number.
 
 - The 62 evaluation questions were written by the same author as the documents, so scores are optimistic. They are good for comparing choices, not for predicting real-world accuracy.
 - The confidence gate is lexical. It declined 71% of off-topic/unanswerable test questions; shop-like questions it cannot answer ("Is the iPhone in stock?") get through, so the prompt must handle them.

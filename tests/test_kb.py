@@ -77,3 +77,9 @@ def test_orders_file_is_consistent():
     ids = [o["order_id"] for o in orders]
     assert len(set(ids)) == len(ids) == 10
     assert all(o["order_id"].startswith("KG") and len(o["phone_last4"]) == 4 for o in orders)
+
+
+def test_broken_item_finds_damaged_items_section():
+    r = BM25Retriever(load_chunks(config.DOCS_DIR, "section"))
+    top = r.search("The product arrived broken, what should I do?", 3)
+    assert any(h.chunk.heading == "Damaged, defective or wrong items" for h in top)

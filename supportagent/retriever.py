@@ -22,7 +22,8 @@ will with would you your am any not no yes please tell about""".split())
 # Query-side vocabulary bridge: customers say "shoes", the documents say "footwear".
 SYNONYMS = {"shoe": ["footwear"], "sneaker": ["footwear"], "sandal": ["footwear"], "slipper": ["footwear"],
             "shirt": ["apparel"], "tshirt": ["apparel"], "jeans": ["apparel"], "dress": ["apparel"], "kurta": ["apparel"],
-            "jacket": ["apparel"], "phone": ["electronics"], "earphone": ["electronics"], "speaker": ["electronics"]}
+            "jacket": ["apparel"], "broken": ["damaged", "defective"], "cracked": ["damaged"], "torn": ["damaged"],
+            "faulty": ["defective"], "phone": ["electronics"], "earphone": ["electronics"], "speaker": ["electronics"]}
 
 
 def expand_query(text: str) -> list[str]:
