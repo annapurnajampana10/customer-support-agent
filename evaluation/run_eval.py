@@ -13,7 +13,8 @@ from supportagent.factory import build_agent
 
 def judge(q, r):
     if q["kind"] == "kb":
-        ans = any(s.lower() in r.text.lower() for s in q["answer_contains_any"])
+        norm = lambda x: x.lower().replace("–", "-").replace("—", "-")  # LLMs often write en dashes
+        ans = any(norm(s) in norm(r.text) for s in q["answer_contains_any"])
         cite = any(c.startswith(q["doc"] + "#") for c in r.citations)
         return ans and cite, {"answer_ok": ans, "cited_right_doc": cite}
     ok = r.action in ("no_info", "refused", "escalated")
