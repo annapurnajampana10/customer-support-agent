@@ -2,6 +2,12 @@
 import os
 from pathlib import Path
 
+try:  # load .env before any setting below is read
+    from dotenv import load_dotenv
+    load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+except ImportError:
+    pass
+
 ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = Path(os.getenv("DOCS_DIR", ROOT / "data" / "docs"))
 ORDERS_PATH = Path(os.getenv("ORDERS_PATH", ROOT / "data" / "orders.json"))
