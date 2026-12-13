@@ -84,7 +84,7 @@ class SupportAgent:
                 r = self.llm.generate(SYSTEM_PROMPT, msgs, TOOL_SPECS)
             except Exception as e:  # network/quota errors must not crash the chat
                 res.text, res.action = "Sorry, I'm having trouble right now. Please try again in a minute or contact support@kestrelgoods.example.", "error"
-                res.warnings.append(f"llm_error: {type(e).__name__}")
+                res.warnings.append(f"llm_error: {type(e).__name__}: {str(e)[:300]}")
                 return res
             for k in res.usage:
                 res.usage[k] += r.usage.get(k, 0)

@@ -19,6 +19,17 @@ its me my of on or our so than that the their them then there these they this to
 will with would you your am any not no yes please tell about""".split())
 
 
+# Query-side vocabulary bridge: customers say "shoes", the documents say "footwear".
+SYNONYMS = {"shoe": ["footwear"], "sneaker": ["footwear"], "sandal": ["footwear"], "slipper": ["footwear"],
+            "shirt": ["apparel"], "tshirt": ["apparel"], "jeans": ["apparel"], "dress": ["apparel"], "kurta": ["apparel"],
+            "jacket": ["apparel"], "phone": ["electronics"], "earphone": ["electronics"], "speaker": ["electronics"]}
+
+
+def expand_query(text: str) -> list[str]:
+    toks = tokenize(text)
+    return toks + [x for t in toks for x in SYNONYMS.get(t, [])]
+
+
 def tokenize(text: str) -> list[str]:
     toks = re.findall(r"[a-z0-9]+", text.lower())
     out = []
@@ -52,7 +63,7 @@ class BM25Retriever:
         self.max_idf = max(self.idf.values(), default=1.0)
 
     def scores(self, query: str) -> list[float]:
-        q = tokenize(query)
+        q = expand_query(query)
         out = []
         for tf, d in zip(self.tf, self.docs):
             s = 0.0
@@ -70,7 +81,7 @@ class BM25Retriever:
 
     def coverage(self, query: str, chunk: Chunk) -> float:
         """idf-weighted fraction of distinct query terms present in `chunk`."""
-        q = set(tokenize(query))
+        q = set(expand_query(query))
         if not q:
             return 0.0
         i = next(j for j, c in enumerate(self.chunks) if c.id == chunk.id)
