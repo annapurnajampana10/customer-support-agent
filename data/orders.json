@@ -1,0 +1,45 @@
+[
+  {"order_id": "KG100201", "phone_last4": "4821", "status": "Delivered", "placed_days_ago": 8, "delivered_days_ago": 5,
+   "payment_method": "UPI", "carrier": "BlueRoute", "tracking_id": "BR55120931",
+   "items": [{"name": "Bluetooth Speaker", "category": "Electronics", "price": 2499, "qty": 1, "final_sale": false}]},
+
+  {"order_id": "KG100202", "phone_last4": "7710", "status": "Delivered", "placed_days_ago": 15, "delivered_days_ago": 12,
+   "payment_method": "Card", "carrier": "BlueRoute", "tracking_id": "BR55120944",
+   "items": [{"name": "Bluetooth Earphones", "category": "Electronics", "price": 1299, "qty": 1, "final_sale": false}]},
+
+  {"order_id": "KG100203", "phone_last4": "3306", "status": "Delivered", "placed_days_ago": 24, "delivered_days_ago": 20,
+   "payment_method": "Card", "carrier": "SwiftPost", "tracking_id": "SP90321177",
+   "items": [
+     {"name": "Cotton Kurta", "category": "Apparel", "price": 899, "qty": 1, "final_sale": false},
+     {"name": "Running Shoes", "category": "Footwear", "price": 2999, "qty": 1, "final_sale": false}]},
+
+  {"order_id": "KG100204", "phone_last4": "9054", "status": "Shipped", "placed_days_ago": 3, "expected_delivery_in_days": 2,
+   "payment_method": "COD", "carrier": "BlueRoute", "tracking_id": "BR55120977",
+   "items": [{"name": "Steel Water Bottle", "category": "Home and Kitchen", "price": 599, "qty": 1, "final_sale": false}]},
+
+  {"order_id": "KG100205", "phone_last4": "1189", "status": "Processing", "placed_days_ago": 0,
+   "payment_method": "UPI", "carrier": null, "tracking_id": null,
+   "items": [{"name": "Table Lamp", "category": "Home and Kitchen", "price": 1499, "qty": 1, "final_sale": false}]},
+
+  {"order_id": "KG100206", "phone_last4": "6642", "status": "Delivered", "placed_days_ago": 44, "delivered_days_ago": 40,
+   "payment_method": "UPI", "carrier": "SwiftPost", "tracking_id": "SP90321201",
+   "items": [{"name": "Cotton Bedsheet", "category": "Home and Kitchen", "price": 1199, "qty": 1, "final_sale": false}]},
+
+  {"order_id": "KG100207", "phone_last4": "2573", "status": "Cancelled", "placed_days_ago": 5,
+   "payment_method": "UPI", "carrier": null, "tracking_id": null,
+   "items": [{"name": "Yoga Mat", "category": "Home and Kitchen", "price": 799, "qty": 1, "final_sale": false}],
+   "refund": {"status": "initiated", "days_ago": 2, "method": "UPI", "expected": "3-5 business days"}},
+
+  {"order_id": "KG100208", "phone_last4": "8836", "status": "Delivered", "placed_days_ago": 6, "delivered_days_ago": 3,
+   "payment_method": "UPI", "carrier": "SwiftPost", "tracking_id": "SP90321233",
+   "items": [{"name": "Vitamin C Serum", "category": "Personal Care", "price": 699, "qty": 1, "final_sale": true}]},
+
+  {"order_id": "KG100209", "phone_last4": "5019", "status": "Out for delivery", "placed_days_ago": 6, "expected_delivery_in_days": 0,
+   "payment_method": "Card", "carrier": "BlueRoute", "tracking_id": "BR55120988",
+   "items": [{"name": "Denim Jacket", "category": "Apparel", "price": 2199, "qty": 1, "final_sale": false}]},
+
+  {"order_id": "KG100210", "phone_last4": "4468", "status": "Returned", "placed_days_ago": 30, "delivered_days_ago": 22,
+   "payment_method": "UPI", "carrier": "SwiftPost", "tracking_id": "SP90321250",
+   "items": [{"name": "Linen Shirt", "category": "Apparel", "price": 1099, "qty": 1, "final_sale": false}],
+   "refund": {"status": "processed", "days_ago": 4, "method": "UPI", "expected": "5-7 business days"}}
+]

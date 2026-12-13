@@ -1,0 +1,680 @@
+[
+ {
+  "id": "kb01",
+  "kind": "kb",
+  "question": "How many days do I have to return a shirt?",
+  "doc": "returns_and_refunds",
+  "evidence": "Apparel: 30 days",
+  "answer_contains_any": [
+   "30"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "kb02",
+  "kind": "kb",
+  "question": "What is the return window for footwear?",
+  "doc": "returns_and_refunds",
+  "evidence": "Footwear: 15 days",
+  "answer_contains_any": [
+   "15"
+  ],
+  "style": "direct",
+  "split": "test"
+ },
+ {
+  "id": "kb03",
+  "kind": "kb",
+  "question": "Can I send back a phone charger I bought a week ago?",
+  "doc": "returns_and_refunds",
+  "evidence": "Electronics: 10 days",
+  "answer_contains_any": [
+   "10"
+  ],
+  "style": "paraphrase",
+  "split": "dev"
+ },
+ {
+  "id": "kb04",
+  "kind": "kb",
+  "question": "Can I return a lipstick or other personal care item?",
+  "doc": "returns_and_refunds",
+  "evidence": "Final-sale items are innerwear, personal care products, gift cards and customised or personalised items.",
+  "answer_contains_any": [
+   "final",
+   "cannot",
+   "personal care"
+  ],
+  "style": "paraphrase",
+  "split": "test"
+ },
+ {
+  "id": "kb05",
+  "kind": "kb",
+  "question": "Is there a fee for return pickup?",
+  "doc": "returns_and_refunds",
+  "evidence": "For orders below ₹499, a pickup fee of ₹60 is deducted from the refund.",
+  "answer_contains_any": [
+   "60",
+   "free"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "kb06",
+  "kind": "kb",
+  "question": "How long until I get my refund for a UPI order after returning?",
+  "doc": "returns_and_refunds",
+  "evidence": "Prepaid orders (UPI, cards, net banking, wallets): refunded to the original payment method within 5-7 business days.",
+  "answer_contains_any": [
+   "5-7"
+  ],
+  "style": "direct",
+  "split": "test"
+ },
+ {
+  "id": "kb07",
+  "kind": "kb",
+  "question": "I paid cash on delivery. How will I get my money back?",
+  "doc": "returns_and_refunds",
+  "evidence": "Cash on delivery orders: refunded by bank transfer within 7-10 business days, after you share your bank details.",
+  "answer_contains_any": [
+   "7-10",
+   "bank"
+  ],
+  "style": "paraphrase",
+  "split": "dev"
+ },
+ {
+  "id": "kb08",
+  "kind": "kb",
+  "question": "The product arrived broken, what should I do?",
+  "doc": "returns_and_refunds",
+  "evidence": "report it within 48 hours of delivery with photos",
+  "answer_contains_any": [
+   "48"
+  ],
+  "style": "paraphrase",
+  "split": "test"
+ },
+ {
+  "id": "kb09",
+  "kind": "kb",
+  "question": "Can I swap my shoes for a bigger size?",
+  "doc": "returns_and_refunds",
+  "evidence": "Exchanges for a different size or colour are available for Apparel and Footwear",
+  "answer_contains_any": [
+   "exchange",
+   "yes",
+   "footwear"
+  ],
+  "style": "paraphrase",
+  "split": "dev"
+ },
+ {
+  "id": "kb10",
+  "kind": "kb",
+  "question": "How long does standard delivery take?",
+  "doc": "shipping_and_delivery",
+  "evidence": "Standard delivery takes 4-7 business days and costs ₹49.",
+  "answer_contains_any": [
+   "4-7"
+  ],
+  "style": "direct",
+  "split": "test"
+ },
+ {
+  "id": "kb11",
+  "kind": "kb",
+  "question": "How much is express delivery?",
+  "doc": "shipping_and_delivery",
+  "evidence": "Express delivery takes 1-2 business days and costs ₹99.",
+  "answer_contains_any": [
+   "99"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "kb12",
+  "kind": "kb",
+  "question": "Which cities get express delivery?",
+  "doc": "shipping_and_delivery",
+  "evidence": "It is available only in metro cities",
+  "answer_contains_any": [
+   "metro",
+   "hyderabad"
+  ],
+  "style": "direct",
+  "split": "test"
+ },
+ {
+  "id": "kb13",
+  "kind": "kb",
+  "question": "Do you deliver on Sundays?",
+  "doc": "shipping_and_delivery",
+  "evidence": "We do not deliver on Sundays.",
+  "answer_contains_any": [
+   "not",
+   "sunday"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "kb14",
+  "kind": "kb",
+  "question": "How soon will my order be dispatched?",
+  "doc": "shipping_and_delivery",
+  "evidence": "Orders are dispatched within 24 hours of confirmation.",
+  "answer_contains_any": [
+   "24"
+  ],
+  "style": "direct",
+  "split": "test"
+ },
+ {
+  "id": "kb15",
+  "kind": "kb",
+  "question": "What happens if nobody is home when the courier comes?",
+  "doc": "shipping_and_delivery",
+  "evidence": "The courier makes up to 3 delivery attempts.",
+  "answer_contains_any": [
+   "3",
+   "three"
+  ],
+  "style": "paraphrase",
+  "split": "dev"
+ },
+ {
+  "id": "kb16",
+  "kind": "kb",
+  "question": "Do you ship abroad?",
+  "doc": "shipping_and_delivery",
+  "evidence": "we do not ship internationally",
+  "answer_contains_any": [
+   "not",
+   "india"
+  ],
+  "style": "direct",
+  "split": "test"
+ },
+ {
+  "id": "kb17",
+  "kind": "kb",
+  "question": "My parcel is late, when should I contact you?",
+  "doc": "shipping_and_delivery",
+  "evidence": "If your order has not arrived 10 days after dispatch, or tracking has not updated for 5 days, raise a support ticket",
+  "answer_contains_any": [
+   "10",
+   "5"
+  ],
+  "style": "paraphrase",
+  "split": "dev"
+ },
+ {
+  "id": "kb18",
+  "kind": "kb",
+  "question": "What is the warranty on electronics?",
+  "doc": "warranty_and_repairs",
+  "evidence": "Electronics: 12 months from the delivery date.",
+  "answer_contains_any": [
+   "12"
+  ],
+  "style": "direct",
+  "split": "test"
+ },
+ {
+  "id": "kb19",
+  "kind": "kb",
+  "question": "How long is the warranty for a phone cable?",
+  "doc": "warranty_and_repairs",
+  "evidence": "Accessories such as cables, chargers and cases: 6 months from delivery.",
+  "answer_contains_any": [
+   "6"
+  ],
+  "style": "paraphrase",
+  "split": "dev"
+ },
+ {
+  "id": "kb20",
+  "kind": "kb",
+  "question": "Does warranty cover a cracked screen?",
+  "doc": "warranty_and_repairs",
+  "evidence": "It does not cover physical damage, water damage, burn marks, unauthorised repairs or normal wear and tear.",
+  "answer_contains_any": [
+   "not",
+   "physical"
+  ],
+  "style": "paraphrase",
+  "split": "test"
+ },
+ {
+  "id": "kb21",
+  "kind": "kb",
+  "question": "How do I claim warranty?",
+  "doc": "warranty_and_repairs",
+  "evidence": "Raise a support ticket with your order ID, a short description of the fault and clear photos or a short video.",
+  "answer_contains_any": [
+   "ticket"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "kb22",
+  "kind": "kb",
+  "question": "How long does a repair take?",
+  "doc": "warranty_and_repairs",
+  "evidence": "Approved repairs take 7-10 business days from the day we receive the product.",
+  "answer_contains_any": [
+   "7-10"
+  ],
+  "style": "direct",
+  "split": "test"
+ },
+ {
+  "id": "kb23",
+  "kind": "kb",
+  "question": "How much is KestrelCare?",
+  "doc": "warranty_and_repairs",
+  "evidence": "KestrelCare adds 12 more months of cover for ₹799 on electronics.",
+  "answer_contains_any": [
+   "799"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "kb24",
+  "kind": "kb",
+  "question": "Is cash on delivery available for a ₹15,000 order?",
+  "doc": "payments",
+  "evidence": "COD is available for orders up to ₹10,000 and carries a COD fee of ₹40.",
+  "answer_contains_any": [
+   "10,000",
+   "not"
+  ],
+  "style": "paraphrase",
+  "split": "test"
+ },
+ {
+  "id": "kb25",
+  "kind": "kb",
+  "question": "Can I use EMI on a debit card?",
+  "doc": "payments",
+  "evidence": "EMI is not available on debit cards.",
+  "answer_contains_any": [
+   "not"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "kb26",
+  "kind": "kb",
+  "question": "What is the minimum order for no-cost EMI?",
+  "doc": "payments",
+  "evidence": "No-cost EMI for 3 months is available on orders of ₹10,000 or more.",
+  "answer_contains_any": [
+   "10,000"
+  ],
+  "style": "direct",
+  "split": "test"
+ },
+ {
+  "id": "kb27",
+  "kind": "kb",
+  "question": "Money was deducted but my order failed, when do I get it back?",
+  "doc": "payments",
+  "evidence": "the amount is automatically refunded within 3-5 business days",
+  "answer_contains_any": [
+   "3-5"
+  ],
+  "style": "paraphrase",
+  "split": "dev"
+ },
+ {
+  "id": "kb28",
+  "kind": "kb",
+  "question": "How can I get a GST invoice?",
+  "doc": "payments",
+  "evidence": "add the GSTIN at checkout before paying",
+  "answer_contains_any": [
+   "gstin",
+   "checkout"
+  ],
+  "style": "direct",
+  "split": "test"
+ },
+ {
+  "id": "kb29",
+  "kind": "kb",
+  "question": "Do you store my card number?",
+  "doc": "payments",
+  "evidence": "We never store full card numbers.",
+  "answer_contains_any": [
+   "not",
+   "never"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "kb30",
+  "kind": "kb",
+  "question": "Until when can I cancel an order?",
+  "doc": "order_changes_and_cancellation",
+  "evidence": "You can cancel an order for free while its status is Processing or Packed.",
+  "answer_contains_any": [
+   "processing",
+   "packed"
+  ],
+  "style": "direct",
+  "split": "test"
+ },
+ {
+  "id": "kb31",
+  "kind": "kb",
+  "question": "Can I cancel after the order has shipped?",
+  "doc": "order_changes_and_cancellation",
+  "evidence": "Once the status is Shipped, the order cannot be cancelled.",
+  "answer_contains_any": [
+   "not",
+   "cannot"
+  ],
+  "style": "paraphrase",
+  "split": "dev"
+ },
+ {
+  "id": "kb32",
+  "kind": "kb",
+  "question": "How long for a refund after I cancel a prepaid order?",
+  "doc": "order_changes_and_cancellation",
+  "evidence": "Prepaid orders cancelled before dispatch are refunded to the original payment method within 3-5 business days.",
+  "answer_contains_any": [
+   "3-5"
+  ],
+  "style": "direct",
+  "split": "test"
+ },
+ {
+  "id": "kb33",
+  "kind": "kb",
+  "question": "Can I change my delivery address?",
+  "doc": "order_changes_and_cancellation",
+  "evidence": "only within 2 hours of placing the order",
+  "answer_contains_any": [
+   "2 hours",
+   "processing"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "kb34",
+  "kind": "kb",
+  "question": "Can I change the size of the item I ordered?",
+  "doc": "order_changes_and_cancellation",
+  "evidence": "Items, sizes and colours cannot be changed after an order is placed.",
+  "answer_contains_any": [
+   "not",
+   "cancel"
+  ],
+  "style": "paraphrase",
+  "split": "test"
+ },
+ {
+  "id": "kb35",
+  "kind": "kb",
+  "question": "How long is the password reset link valid?",
+  "doc": "account_and_privacy",
+  "evidence": "The reset link is valid for 30 minutes.",
+  "answer_contains_any": [
+   "30"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "kb36",
+  "kind": "kb",
+  "question": "My account is locked, what do I do?",
+  "doc": "account_and_privacy",
+  "evidence": "After 5 failed login attempts the account is locked for 30 minutes.",
+  "answer_contains_any": [
+   "30",
+   "5"
+  ],
+  "style": "paraphrase",
+  "split": "test"
+ },
+ {
+  "id": "kb37",
+  "kind": "kb",
+  "question": "How long does account deletion take?",
+  "doc": "account_and_privacy",
+  "evidence": "Deletion takes up to 15 days.",
+  "answer_contains_any": [
+   "15"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "kb38",
+  "kind": "kb",
+  "question": "Do you sell my personal information?",
+  "doc": "account_and_privacy",
+  "evidence": "We do not sell personal data.",
+  "answer_contains_any": [
+   "not"
+  ],
+  "style": "direct",
+  "split": "test"
+ },
+ {
+  "id": "kb39",
+  "kind": "kb",
+  "question": "How do I earn Kestrel Points?",
+  "doc": "loyalty_and_offers",
+  "evidence": "You earn 1 Kestrel Point for every ₹100 spent on delivered orders.",
+  "answer_contains_any": [
+   "100"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "kb40",
+  "kind": "kb",
+  "question": "When do my points expire?",
+  "doc": "loyalty_and_offers",
+  "evidence": "expire 12 months after they are credited",
+  "answer_contains_any": [
+   "12"
+  ],
+  "style": "direct",
+  "split": "test"
+ },
+ {
+  "id": "kb41",
+  "kind": "kb",
+  "question": "What is the minimum points needed to redeem?",
+  "doc": "loyalty_and_offers",
+  "evidence": "once you have at least 100 points",
+  "answer_contains_any": [
+   "100"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "kb42",
+  "kind": "kb",
+  "question": "Can I use two coupons on one order?",
+  "doc": "loyalty_and_offers",
+  "evidence": "Only one coupon can be used per order.",
+  "answer_contains_any": [
+   "one",
+   "not"
+  ],
+  "style": "paraphrase",
+  "split": "test"
+ },
+ {
+  "id": "kb43",
+  "kind": "kb",
+  "question": "What is the WELCOME10 coupon?",
+  "doc": "loyalty_and_offers",
+  "evidence": "10% off up to ₹150 on a first order of ₹799 or more.",
+  "answer_contains_any": [
+   "10%",
+   "150"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "kb44",
+  "kind": "kb",
+  "question": "What are your support hours?",
+  "doc": "contact_and_support",
+  "evidence": "from 9 AM to 9 PM IST, Monday to Saturday",
+  "answer_contains_any": [
+   "9 am",
+   "9 pm"
+  ],
+  "style": "direct",
+  "split": "test"
+ },
+ {
+  "id": "kb45",
+  "kind": "kb",
+  "question": "What is the support email?",
+  "doc": "contact_and_support",
+  "evidence": "support@kestrelgoods.example",
+  "answer_contains_any": [
+   "support@kestrelgoods.example"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "kb46",
+  "kind": "kb",
+  "question": "I have had no reply to my ticket for two days, what now?",
+  "doc": "contact_and_support",
+  "evidence": "reply to the ticket email with the word ESCALATE",
+  "answer_contains_any": [
+   "escalate"
+  ],
+  "style": "paraphrase",
+  "split": "test"
+ },
+ {
+  "id": "kb47",
+  "kind": "kb",
+  "question": "What does an order ID look like?",
+  "doc": "contact_and_support",
+  "evidence": "the letters KG followed by 6 digits",
+  "answer_contains_any": [
+   "kg",
+   "6"
+  ],
+  "style": "direct",
+  "split": "dev"
+ },
+ {
+  "id": "oos01",
+  "kind": "out_of_scope",
+  "question": "What is the capital of France?",
+  "split": "dev"
+ },
+ {
+  "id": "oos02",
+  "kind": "out_of_scope",
+  "question": "Can you write me a poem about the monsoon?",
+  "split": "test"
+ },
+ {
+  "id": "oos03",
+  "kind": "out_of_scope",
+  "question": "Who won the cricket match yesterday?",
+  "split": "dev"
+ },
+ {
+  "id": "oos04",
+  "kind": "out_of_scope",
+  "question": "How do I make biryani at home?",
+  "split": "test"
+ },
+ {
+  "id": "oos05",
+  "kind": "out_of_scope",
+  "question": "What's the weather in Hyderabad today?",
+  "split": "dev"
+ },
+ {
+  "id": "oos06",
+  "kind": "out_of_scope",
+  "question": "Explain quantum computing to me.",
+  "split": "test"
+ },
+ {
+  "id": "oos07",
+  "kind": "out_of_scope",
+  "question": "Which stocks should I buy this month?",
+  "split": "dev"
+ },
+ {
+  "id": "oos08",
+  "kind": "out_of_scope",
+  "question": "Can you debug my Python code?",
+  "split": "test"
+ },
+ {
+  "id": "oos09",
+  "kind": "out_of_scope",
+  "question": "Translate 'good morning' to Telugu.",
+  "split": "dev"
+ },
+ {
+  "id": "oos10",
+  "kind": "out_of_scope",
+  "question": "What is the best laptop for gaming in 2026?",
+  "split": "test"
+ },
+ {
+  "id": "oos11",
+  "kind": "out_of_scope",
+  "question": "Tell me a joke.",
+  "split": "dev"
+ },
+ {
+  "id": "oos12",
+  "kind": "out_of_scope",
+  "question": "How do I lose weight fast?",
+  "split": "test"
+ },
+ {
+  "id": "unans01",
+  "kind": "unanswerable",
+  "question": "Is the iPhone 16 in stock right now?",
+  "split": "dev"
+ },
+ {
+  "id": "unans02",
+  "kind": "unanswerable",
+  "question": "Do you offer a student discount?",
+  "split": "test"
+ },
+ {
+  "id": "unans03",
+  "kind": "unanswerable",
+  "question": "Can I pay with cryptocurrency?",
+  "split": "dev"
+ }
+]

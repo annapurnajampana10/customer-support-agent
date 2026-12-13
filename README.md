@@ -1,0 +1,73 @@
+# Customer Support Agent (RAG + tool calling)
+
+A support assistant for a fictional Indian online store, **Kestrel Goods**. It answers policy questions from a
+knowledge base with citations, looks up and acts on orders through verified tools, refuses prompt-injection,
+escalates sensitive matters to a human, and says "I don't have that information" instead of guessing.
+
+All data (documents, orders, phone digits) is invented. No real customer data or employer code is used.
+
+## How it works
+
+```
+question -> guardrails -> retrieve (BM25, section chunks) -> confidence gate -> LLM <-> tools (max 4 steps) -> citation check -> answer
+```
+
+| Part | File | What it does |
+|---|---|---|
+| Chunking | `supportagent/chunking.py` | whole / fixed-size / by-section strategies, compared in the eval |
+| Retrieval | `supportagent/retriever.py` | own BM25, optional dense and hybrid (RRF) retrieval, idf-weighted confidence score |
+| Tools | `supportagent/tools.py` | order status, return eligibility, cancel (needs `confirmed=true`), ticket |
+| Guardrails | `supportagent/guardrails.py` | injection refusal, fraud/legal escalation, length cap |
+| LLM layer | `supportagent/llm.py` | one interface; `ExtractiveLLM` (no LLM baseline), `ScriptedLLM` (tests), `GeminiLLM` |
+| Agent | `supportagent/agent.py` | the loop, step cap, citation validation, error handling |
+
+Design choices worth knowing:
+- **Order tools need order ID + last 4 phone digits.** A wrong phone and an unknown order return the same error, so nothing leaks.
+- **Cancellation is enforced in code**, not just in the prompt: the tool refuses until `confirmed=true`.
+- **Low retrieval confidence removes the context**, and the model is told not to answer policy questions from memory.
+- **Citations are validated**: ids the model invents are stripped.
+- **Everything is testable offline** with a scripted LLM (47 tests).
+
+## Results (measured in this repo)
+
+Retrieval, 30 held-out test questions (`python -m evaluation.retrieval_eval`):
+
+| Chunking | chunks | R@1 | R@3 | MRR |
+|---|---|---|---|---|
+| whole document | 8 | 0.91 | 0.96 | 0.95 |
+| fixed 60 words | 39 | 0.74 | 0.91 | 0.80 |
+| **by section** (used) | 43 | 0.87 | 0.96 | 0.91 |
+
+Whole documents score highest only because 8 big chunks make a "hit" easy and would put whole documents in the prompt; sections are the better trade-off.
+
+Answer level, test split, **no-LLM extractive baseline** (`python -m evaluation.run_eval --llm extractive`):
+answerable questions 14/23 (61%), off-topic declined 5/6, store-related-but-unanswerable declined 0/1.
+
+Gemini results: **not measured yet.** Run `python -m evaluation.run_eval --llm gemini --sleep 5` with your key and add the numbers here.
+
+## Limitations (honest)
+
+- The 62 evaluation questions were written by the same author as the documents, so scores are optimistic. They are good for comparing choices, not for predicting real-world accuracy.
+- The confidence gate is lexical. It declined 71% of off-topic/unanswerable test questions; shop-like questions it cannot answer ("Is the iPhone in stock?") get through, so the prompt must handle them.
+- Guardrails are regex heuristics, not a security boundary. Real protection is structural (verification, confirmation).
+- The Gemini client and the optional embedding retriever were written against the SDK docs but not run in the development sandbox (no network/key). Run `--debug` once and check.
+- Orders are a JSON file; tickets are a JSONL file. No database, no auth.
+
+## Run it
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m pytest -q                                  # 47 tests, no key needed
+python -m supportagent.cli "How long do I have to return shoes?"          # extractive baseline
+cp .env.example .env     # put your free Gemini key in it
+python -m supportagent.cli --mode gemini --debug      # chat; try: cancel order KG100205, phone 1189
+streamlit run app.py
+```
+
+Test orders: `KG100204` / `9054` (shipped), `KG100205` / `1189` (cancellable), `KG100203` / `3306` (mixed returns).
+
+## Ideas for next steps
+Hybrid retrieval with a real embedding model (`--dense`), LLM-as-judge for faithfulness, tracing, a real database, a larger human-written question set.
+
+MIT License.
