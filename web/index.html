@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kestrel Goods support</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8c4 0 7 2 10 7 3-5 6-7 10-7"/><path d="M12 15v5"/></svg>
+        <h1>Kestrel Goods</h1><span>Support</span>
+      </div>
+      <div class="top-right">
+        <span class="mode" id="mode"></span>
+        <button class="btn-quiet" id="new-chat" type="button">New chat</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main class="chat">
+        <div id="log" role="log" aria-live="polite" aria-label="Conversation">
+          <section class="empty" id="empty">
+            <h2>How can we help?</h2>
+            <p>Ask about returns, shipping, payments or warranty. For an order, include the order ID and the last 4 digits of your phone number.</p>
+          </section>
+        </div>
+        <form id="form" autocomplete="off">
+          <label class="sr-only" for="msg">Your message</label>
+          <textarea id="msg" rows="1" maxlength="1500" placeholder="Type your question"></textarea>
+          <button class="btn" id="send" type="submit">Send</button>
+        </form>
+        <p class="hint">Demo store with invented data. Don't enter real card numbers or OTPs.</p>
+      </main>
+
+      <aside class="side" aria-label="Things to try">
+        <section>
+          <h2>Try a demo order</h2>
+          <p class="note" id="orders-note" hidden></p>
+          <ul id="orders"></ul>
+        </section>
+        <section>
+          <h2>Or ask</h2>
+          <ul id="examples"></ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

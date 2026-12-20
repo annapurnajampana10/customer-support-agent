@@ -20,13 +20,15 @@ question -> guardrails -> retrieve (BM25, section chunks) -> confidence gate -> 
 | Guardrails | `supportagent/guardrails.py` | injection refusal, fraud/legal escalation, length cap |
 | LLM layer | `supportagent/llm.py` | one interface; `ExtractiveLLM` (no LLM baseline), `ScriptedLLM` (tests), `GeminiLLM` |
 | Agent | `supportagent/agent.py` | the loop, step cap, citation validation, error handling |
+| Web server | `supportagent/server.py` | standard-library HTTP server: `/api/chat`, `/api/source`, one agent per browser session |
+| Web UI | `web/` | plain HTML, CSS and JavaScript chat page that shows sources and a step-by-step trace for each answer |
 
 Design choices worth knowing:
 - **Order tools need order ID + last 4 phone digits.** A wrong phone and an unknown order return the same error, so nothing leaks.
 - **Cancellation is enforced in code**, not just in the prompt: the tool refuses until `confirmed=true`.
 - **Low retrieval confidence removes the context**, and the model is told not to answer policy questions from memory.
 - **Citations are validated**: ids the model invents are stripped.
-- **Everything is testable offline** with a scripted LLM (47 tests).
+- **Everything is testable offline** with a scripted LLM (67 tests).
 
 ## Results (measured in this repo)
 
@@ -69,12 +71,25 @@ Gemini output varies between runs, so re-running can change a point or two.
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest -q                                  # 47 tests, no key needed
+python -m pytest -q                                  # 67 tests, no key needed
 python -m supportagent.cli "How long do I have to return shoes?"          # extractive baseline
 cp .env.example .env     # put your free Gemini key in it
 python -m supportagent.cli --mode gemini --debug      # chat; try: cancel order KG100205, phone 1189
 streamlit run app.py
 ```
+
+### Web interface
+
+```bash
+python -m supportagent.server                 # offline baseline, http://127.0.0.1:8000
+python -m supportagent.server --mode gemini   # real LLM; order lookups and cancellation work here
+```
+
+![Chat UI in offline mode](docs/ui-offline.png)
+
+Each answer carries its sources (click one to read the exact text) and a short trace: message check, retrieval match strength, tool calls, and token use. Order demo buttons are disabled in offline mode because the baseline has no tools. The screenshot is the offline baseline, not Gemini.
+
+The server uses only the Python standard library and binds to `127.0.0.1`. It is a demo server: no login, no rate limiting, sessions kept in memory. Browser behaviour (tool flow, confirm-then-cancel, error and retry, phone width, dark mode) was checked with Playwright against a scripted stand-in LLM; that script is not part of the repo.
 
 Test orders: `KG100204` / `9054` (shipped), `KG100205` / `1189` (cancellable), `KG100203` / `3306` (mixed returns).
 
